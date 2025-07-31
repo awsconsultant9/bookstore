@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "bookstore"
+version = "0.1.0"
+description = ""
+authors = ["awsconsultant9"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+uvicorn = "^0.35.0"
+fastapi = "^0.116.1"
+sqlalchemy = "^2.0.41"
+psycopg2-binary = "^2.9.10"
+asyncpg = "^0.30.0"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+alembic = "^1.16.4"
+factory-boy = "^3.3.3"
+faker = "^37.4.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
