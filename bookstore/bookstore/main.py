@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from router.user import router
+from bookstore.router.user import router
 
 
 app = FastAPI()

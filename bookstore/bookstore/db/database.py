@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
-from models.users import User
+from bookstore.models.users import User
 from sqlalchemy import select
 from sqlalchemy.orm  import sessionmaker
 
@@ -17,3 +17,8 @@ async def all_users(db:AsyncSession):
     stmt = select(User)
     result = await db.execute(stmt)
     return result.scalars().all() # here chances of app crash  because of loading all records onto memory
+
+async def get_users(limit: int, offset: int, session: AsyncSession):
+    stmt = select(User).limit(limit).offset(offset)
+    result = await session.execute(stmt)
+    return result.scalars().all()

@@ -81,22 +81,22 @@ def seed():
     order_ids = []
 
     # Create Users
-    users = UserFactory.create_batch(5)
+    users = UserFactory.create_batch(100)
     user_ids = [u.id for u in users]
     db.commit()
 
     # Create Books
-    books = BookFactory.create_batch(10)
+    books = BookFactory.create_batch(300)
     book_ids = [b.id for b in books]
     db.commit()
 
     # Create Orders
-    orders = OrderFactory.create_batch(10)
+    orders = OrderFactory.create_batch(500)
     order_ids = [o.id for o in orders]
     db.commit()
 
     # Create Order Items
-    OrderItemFactory.create_batch(20)
+    OrderItemFactory.create_batch(200)
 
     db.commit()
     print("✅ Seeding complete.")
